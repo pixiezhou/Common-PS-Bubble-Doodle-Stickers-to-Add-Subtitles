@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>气泡贴纸助手 v1.2.4 · 使用说明</title>
+<style>
+  :root { --ink:#1f2328; --sub:#57606a; --line:#e3e6ea; --bg:#f6f7f9; --card:#ffffff; --accent:#2f6feb; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:32px 16px 64px; background:var(--bg); color:var(--ink);
+         font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif; line-height:1.75; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
+  h1 { font-size:30px; margin:0 0 6px; }
+  .lead { color:var(--sub); font-size:15px; margin:0 0 24px; }
+  h2 { font-size:20px; margin:34px 0 12px; padding-left:10px; border-left:4px solid var(--accent); }
+  p, li { font-size:15px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:14px 0; }
+  .steps { margin:8px 0 0; padding-left:22px; }
+  .steps li { margin:8px 0; }
+  kbd { background:#eef1f4; border:1px solid #d4d9df; border-bottom-width:2px; border-radius:5px; padding:0 6px; font-size:13px; font-family:inherit; }
+  .path { background:#eef1f4; border-radius:5px; padding:1px 6px; font-size:13.5px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  th, td { padding:10px 14px; font-size:14.5px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+  th { background:#f0f3f7; font-weight:600; }
+  tr:last-child td { border-bottom:none; }
+  td.fn { width:24%; font-weight:600; }
+  .tip { background:#fff8e6; border:1px solid #f2dfae; border-radius:10px; padding:12px 16px; margin:14px 0; font-size:14.5px; }
+  .ok { background:#eefaf1; border:1px solid #bfe6cb; border-radius:10px; padding:12px 16px; margin:14px 0; font-size:14.5px; }
+  img { max-width:100%; height:auto; border-radius:10px; }
+  .shot { border:1px solid var(--line); background:#fff; padding:10px; border-radius:12px; }
+  .cap { color:var(--sub); font-size:13.5px; text-align:center; margin-top:8px; }
+  .muted { color:var(--sub); }
+  code { background:#eef1f4; border-radius:4px; padding:0 4px; font-size:13.5px; }
+  footer { margin-top:40px; color:var(--sub); font-size:13px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>气泡贴纸助手 <span class="muted" style="font-size:18px;">v1.2.4</span></h1>
+  <p class="lead">直接在 Photoshop 里画出气泡贴纸并加上文字：<b>10 种内置气泡形状</b>，每个都带参考图和名字，选之前能先看清楚样子；文字自动换行、自动缩放、永远在气泡正中央；气泡可以左右/上下镜像、调不透明度，文字完全不受影响。也可以把自己置入的气泡 PNG 图层当气泡用。</p>
+
+  <h2>一、打开插件（三种方式，任选一种）</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>最省事：拖进去。</b>把 <span class="path">气泡贴纸助手.jsx</span> 拖进 Photoshop 窗口，松手就打开。</li>
+      <li><b>菜单打开。</b>Photoshop → <kbd>文件</kbd> → <kbd>脚本</kbd> → <kbd>浏览…</kbd> → 选中 jsx。</li>
+      <li><b>放进菜单（推荐常用）。</b>把 jsx 复制到 <span class="path">Photoshop 安装目录\Presets\Scripts\</span>，重启 Photoshop 后从 <kbd>文件</kbd> → <kbd>脚本</kbd> 直接点。</li>
+    </ol>
+  </div>
+
+  <h2>二、使用（五步）</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>新建或打开你的画布（白底、漫画页、照片都行）。</li>
+      <li>运行插件（不用先选中任何图层）。</li>
+      <li>先看「形状参考图」：10 个形状都带图 + 名字；看中哪个，就在上面的 <b>「气泡形状」下拉框里选它的名字</b>（也可以直接用下拉框按名字选）。线条粗细留空 = 自动。</li>
+      <li>输入文字（支持中文输入法，回车换行，建议 40 字以内）。</li>
+      <li>点 <b>「生成气泡贴纸 + 文字（自动居中）」</b>：画布中央会出现「气泡贴纸」图层组（气泡 + 文字）。</li>
+    </ol>
+    <p style="margin-bottom:0;">之后可以：用 <kbd>移动工具</kbd> 拖整个组；<kbd>Ctrl</kbd>+<kbd>T</kbd> 缩放整组（文字一起缩放，仍在中心）；点「左右镜像 / 上下镜像」；拖「气泡不透明度」；改完文字再点「重新生成文字」；用「水平/垂直偏移」+「仅重新居中」微调。满意后点关闭。</p>
+  </div>
+
+  <div class="shot" style="margin-top:18px;">
+    <img src="面板.png" alt="插件面板">
+    <div class="cap">插件面板（v1.2.4）：10 个形状参考图都带名字，按名字在下拉框里选</div>
+  </div>
+
+  <h2>三、效果</h2>
+  <div class="shot">
+    <img src="效果对比.png" alt="效果对比">
+    <div class="cap">选形状 + 文字自动居中 → 换形状 → 镜像 + 半透明（文字不变）</div>
+  </div>
+
+  <h2>四、10 种内置气泡形状</h2>
+  <div class="shot">
+    <img src="形状一览.png" alt="形状一览">
+    <div class="cap">方形 / 长方形 / 椭圆 / 椭圆2 / 云朵思考 / 爆炸 / 手绘 / 长条 / 倾斜 / 漫画</div>
+  </div>
+
+  <h2>五、功能表</h2>
+  <table>
+    <tr><th>功能</th><th>说明</th></tr>
+    <tr><td class="fn">气泡来源</td><td>「内置气泡形状」= 插件直接在画布中央画一个；「用当前选中的图层当气泡」= 把你自己的气泡 PNG 图层当气泡（先选中它）。</td></tr>
+    <tr><td class="fn">形状参考图</td><td>10 个形状都带图和名字，看中哪个就在下拉框选名字；下面一行「当前选中：xxx」会跟着变。生成后想换形状：换下拉框的选项再点生成即可（会替换掉刚生成的这个）。</td></tr>
+    <tr><td class="fn">气泡形状（下拉）</td><td>按名字选形状，和参考图一一对应。</td></tr>
+    <tr><td class="fn">线条粗细</td><td>留空 = 按画布自动算；也可以填像素值（比如 8）。</td></tr>
+    <tr><td class="fn">文字自动适配</td><td>默认开启：自动换行、自动缩放，尽量填满气泡又不顶出去；字多会缩小，字少会放大。</td></tr>
+    <tr><td class="fn">固定字号</td><td>取消勾选「自动适配字号」，自己填 pt 值。</td></tr>
+    <tr><td class="fn">字体 / 加粗 / 文字颜色</td><td>字体下拉自动列出电脑已装中文字体；颜色用系统调色板选。</td></tr>
+    <tr><td class="fn">内边距 / 偏移</td><td>文字离气泡边的距离、整体微调位置，改完点「重新生成文字」或「仅重新居中」。</td></tr>
+    <tr><td class="fn">左右 / 上下镜像</td><td>只镜像气泡，文字保持不变，并自动重新对齐中心。</td></tr>
+    <tr><td class="fn">气泡不透明度</td><td>只改气泡，文字始终 100%。</td></tr>
+    <tr><td class="fn">撤销</td><td>每次点击（生成 / 镜像 / 透明度）都是一步撤销，按一下 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 即可整体撤销。</td></tr>
+  </table>
+
+  <h2>六、要点（重要）</h2>
+  <div class="ok">
+    <b>● 生成的是「组」，拖动请拖整个组。</b>组名「气泡贴纸」，里面两个图层：<code>气泡贴纸图</code>（气泡，白底黑边）和 <code>气泡文字</code>（文字）。
+  </div>
+  <div class="tip">
+    <b>● 白底是因为要当「贴纸」用。</b>气泡内部是白色，会挡住下面的画面——这正是漫画对话框的效果。想要半透明就拖「气泡不透明度」。
+  </div>
+  <div class="tip">
+    <b>● 想用你原来的气泡贴纸图片？</b>发布包附了 <span class="path">贴纸原图\</span> 文件夹（你之前发来的 10 张原图，已转成透明 PNG）。把其中任意一张拖进 Photoshop → 在图层面板选中它 → 插件里「气泡来源」选 <b>用当前选中的图层当气泡</b> → 输入文字 → 生成。插件会自动识别气泡主体（尾巴、小圈、尖刺都能排除），文字居中在圆泡里。
+  </div>
+  <div class="tip">
+    <b>● 重新编辑已有贴纸：</b>选中组里的「气泡贴纸图」再运行插件，会默认进入「用当前选中的图层」模式，直接改文字 / 重新排版。
+  </div>
+
+  <h2>七、兼容性</h2>
+  <div class="card">
+    <ul style="margin:0;padding-left:22px;">
+      <li>Photoshop <b>2023 / 2024 / 2025 / 2026 及以上</b>，Windows 10 / 11 中文系统。</li>
+      <li>就是一个 <code>.jsx</code> 脚本：不联网、不装 Creative Cloud、不装插件管理器、不写注册表；10 种形状和参考图都内置在脚本里，单文件即可分发。</li>
+      <li>RGB 8 位文档效果最好。16 位 / CMYK 文档也能用，但「用选中图层」模式会退回按图层边框居中。</li>
+      <li>字体使用电脑已装字体，插件不附带字体（避免版权问题）。</li>
+    </ul>
+  </div>
+
+  <h2>八、发给别人</h2>
+  <p>把 <span class="path">气泡贴纸助手.jsx</span>（和这份说明）发给对方即可。对方拖进 Photoshop 就能用，不需要安装、不需要管理员权限、不依赖任何外部图片文件。</p>
+
+  <h2>九、卸载</h2>
+  <p>删掉 jsx 文件即可，不会留下任何系统改动。</p>
+
+  <footer>气泡贴纸助手 v1.2.4 · Photoshop 2023 及以上 · Windows 10 / 11</footer>
+</div>
+</body>
+</html>
